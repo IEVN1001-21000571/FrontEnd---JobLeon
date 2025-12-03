@@ -1,0 +1,190 @@
+:host 
+{
+    display: block;
+}
+
+/* --- Configuración General --- */
+:host {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #333;
+}
+
+/* Contenedor Principal (Pantalla completa) */
+.login-screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f4f6f8; /* Gris muy claro */
+  overflow: hidden; /* Para cortar los rombos que se salen */
+  padding: 20px;
+}
+
+/* --- Fondo Decorativo (Rombos/Cuadrados) --- */
+.shape {
+  position: absolute;
+  background-color: #ffffff;
+  transform: rotate(45deg); /* Rota el cuadrado para hacerlo rombo */
+  border-radius: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+  z-index: 0;
+}
+
+.shape-top {
+  width: 350px;
+  height: 350px;
+  top: -150px;
+  right: -100px;
+}
+
+.shape-bottom {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  left: -80px;
+}
+
+/* --- Tarjeta del Formulario --- */
+.login-container {
+  position: relative;
+  z-index: 10; /* Encima del fondo */
+  width: 100%;
+  max-width: 400px;
+  /* Quitamos fondo blanco y sombra fuerte para que parezca la app limpia */
+  background: transparent; 
+}
+
+/* --- Logo --- */
+.brand-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1B3A5B; /* Azul oscuro del logo */
+  margin: 0;
+}
+
+.highlight {
+  color: #ea580c; /* Naranja */
+}
+
+/* --- Formulario e Inputs --- */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  width: 100%;
+}
+
+.form-control {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 50px; /* Borde estilo pastilla */
+  background-color: white;
+  outline: none;
+  box-sizing: border-box; /* Importante para que el padding no rompa el ancho */
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control:focus {
+  border-color: #1B3A5B;
+  box-shadow: 0 0 0 3px rgba(27, 58, 91, 0.1);
+}
+
+.input-error {
+  border-color: #dc2626;
+}
+
+/* --- Mensaje de Error --- */
+.error-alert {
+  background-color: #fef2f2;
+  color: #991b1b;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  border-left: 4px solid #dc2626;
+}
+
+/* --- Botones --- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 50px; /* Botones totalmente redondos */
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+/* Botón Primario (Iniciar Sesión) */
+.btn-primary {
+  background-color: #1B3A5B; /* Azul oscuro */
+  color: white;
+  box-shadow: 0 4px 6px rgba(27, 58, 91, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: #152e48;
+}
+
+.btn-primary:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Botón Secundario (Biometría) */
+.btn-secondary {
+  background-color: #1B3A5B;
+  color: white;
+  /* Si prefieres que sea bordeado como sugerí antes, usa esto:
+  background-color: transparent;
+  border: 2px solid #1B3A5B;
+  color: #1B3A5B; 
+  */
+}
+
+/* --- Footer --- */
+.footer-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.register-link {
+  color: #dc2626; /* Rojo */
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}

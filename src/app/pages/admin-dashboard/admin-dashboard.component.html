@@ -1,0 +1,139 @@
+<div class="admin-layout">
+  
+  <aside class="sidebar">
+    <div class="logo-area">
+      <h2>JobLeón <span class="badge-admin">Admin</span></h2>
+    </div>
+
+    <nav class="menu">
+      <button (click)="switchTab('users')" [class.active]="activeTab === 'users'">
+        <i class="fa fa-users"></i> Usuarios
+      </button>
+      <button (click)="switchTab('reviews')" [class.active]="activeTab === 'reviews'">
+        <i class="fa fa-comments"></i> Reseñas
+      </button>
+      <button (click)="switchTab('faqs')" [class.active]="activeTab === 'faqs'">
+        <i class="fa fa-question-circle"></i> FAQs
+      </button>
+      
+      <button (click)="switchTab('new-admin')" [class.active]="activeTab === 'new-admin'" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <i class="fa fa-user-plus"></i> Nuevo Admin
+      </button>
+    </nav>
+
+    <div class="logout-area">
+      <button (click)="logout()" class="btn-logout">Cerrar Sesión</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    
+    <div class="search-bar-container" *ngIf="activeTab !== 'new-admin'">
+      <input type="text" 
+             placeholder="Buscar..." 
+             [(ngModel)]="searchTerm" 
+             class="search-input">
+      <i class="fa fa-search search-icon"></i>
+    </div>
+
+    <div *ngIf="activeTab === 'users'" class="panel fade-in">
+        <h3>Administración de Usuarios</h3>
+         <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of filteredUsers"> 
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span class="role-badge" [ngClass]="user.role">{{ user.role }}</span>
+                </td>
+                <td>
+                  <span class="status-dot" [class.active]="user.is_active"></span>
+                  {{ user.is_active ? 'Activo' : 'Inactivo' }}
+                </td>
+                <td>
+                  <button class="btn-action" 
+                          [class.btn-danger]="user.is_active" 
+                          [class.btn-success]="!user.is_active"
+                          (click)="toggleUserStatus(user)">
+                    {{ user.is_active ? 'Bloquear' : 'Activar' }}
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="filteredUsers.length === 0">
+                <td colspan="5" style="text-align:center; padding: 20px;">No se encontraron usuarios.</td>
+              </tr>
+            </tbody>
+          </table>
+    </div>
+
+    <div *ngIf="activeTab === 'reviews'" class="panel fade-in">
+        <h3>Moderación de Reseñas</h3>
+      
+        <div class="review-grid">
+          <div *ngFor="let review of filteredReviews" class="review-card" [class.hidden-review]="!review.is_visible">
+            <div class="review-header">
+              <strong>{{ review.client }}</strong> a <strong>{{ review.professional }}</strong>
+              <span class="rating">★ {{ review.rating }}</span>
+            </div>
+            <p class="review-body">"{{ review.comment }}"</p>
+            <div class="review-footer">
+              <button (click)="toggleReviewVisibility(review)" class="btn-text">
+                {{ review.is_visible ? 'Ocultar Reseña' : 'Mostrar Reseña' }}
+              </button>
+              <span *ngIf="!review.is_visible" class="badge-warning">Oculta</span>
+            </div>
+          </div>
+        </div>
+         <p *ngIf="filteredReviews.length === 0" style="text-align:center;">No hay reseñas que coincidan con la búsqueda.</p>
+    </div>
+
+    <div *ngIf="activeTab === 'faqs'" class="panel fade-in">
+        <h3>Preguntas Frecuentes</h3>
+      
+        <div class="faq-form">
+          <input type="text" [(ngModel)]="newFaq.question" placeholder="Escribe la pregunta...">
+          <textarea [(ngModel)]="newFaq.answer" placeholder="Escribe la respuesta..."></textarea>
+          <button (click)="addFaq()" class="btn-primary">Agregar FAQ</button>
+        </div>
+  
+        <div class="faq-list">
+          <div *ngFor="let faq of filteredFaqs" class="faq-item">
+            <h4>{{ faq.question }}</h4>
+            <p>{{ faq.answer }}</p>
+          </div>
+           <p *ngIf="filteredFaqs.length === 0 && faqs.length > 0" style="text-align:center;">No hay preguntas que coincidan.</p>
+        </div>
+    </div>
+
+    <div *ngIf="activeTab === 'new-admin'" class="panel fade-in">
+      <h3>Registrar Nuevo Administrador</h3>
+      <p style="margin-bottom: 20px; color: #666;">
+        <i class="fa fa-info-circle"></i> Crea una cuenta con privilegios totales de acceso al sistema.
+      </p>
+
+      <div class="faq-form"> <label>Nombre Completo:</label>
+        <input type="text" [(ngModel)]="newAdmin.name" placeholder="Ej: Administrador JobLeon">
+        
+        <label>Correo Electrónico:</label>
+        <input type="email" [(ngModel)]="newAdmin.email" placeholder="admin@jobleon.com">
+        
+        <label>Contraseña:</label>
+        <input type="password" [(ngModel)]="newAdmin.password" placeholder="********">
+        
+        <div style="margin-top: 10px;">
+          <button (click)="registerNewAdmin()" class="btn-primary">Crear Administrador</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>

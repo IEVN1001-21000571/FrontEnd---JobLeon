@@ -1,0 +1,64 @@
+<div class="shape shape-top"></div>
+<div class="shape shape-bottom"></div>
+
+<div class="container-reputation">
+
+  <div class="header-nav">
+    <h1 class="page-title">Mi Reputación</h1>
+    
+    <a routerLink="/dashboard" class="btn-back">
+      <span>←</span> Volver al Dashboard
+    </a>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Analizando opiniones...</p>
+  </div>
+
+  <div *ngIf="!isLoading && stats">
+    
+    <div class="summary-card">
+      <div class="summary-title">Calificación Global</div>
+      
+      <div class="rating-display">
+        <span class="big-number">{{ stats.average_rating | number:'1.1-1' }}</span>
+        
+        <div class="stars-wrapper">
+          <span *ngFor="let star of getStars(stats.average_rating)">
+            {{ star === 1 ? '★' : '☆' }}
+          </span>
+        </div>
+
+        <span class="total-reviews">
+          Basado en {{ stats.total_reviews }} {{ stats.total_reviews === 1 ? 'reseña' : 'reseñas' }}
+        </span>
+      </div>
+    </div>
+
+    <h3 class="reviews-title">Historial de Comentarios</h3>
+
+    <div *ngIf="reviews.length === 0" class="empty-state">
+      <p>Aún no tienes reseñas. ¡Completa tu primer trabajo para empezar a brillar!</p>
+    </div>
+
+    <div class="reviews-list">
+      <div *ngFor="let review of reviews" class="review-card">
+        
+        <div class="review-header">
+          <span class="client-name">{{ review.client_name }}</span>
+          <span class="review-date">{{ review.created_at | date:'d MMM y' }}</span>
+        </div>
+
+        <div class="review-stars">
+          <span *ngFor="let star of getStars(review.rating)">
+            {{ star === 1 ? '★' : '☆' }}
+          </span>
+        </div>
+
+        <p class="review-text">"{{ review.comment }}"</p>
+      </div>
+    </div>
+
+  </div>
+</div>

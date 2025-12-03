@@ -1,0 +1,50 @@
+<p>support works!</p>
+<div class="support-container">
+  
+  <header class="support-header">
+    <button routerLink="/dashboard" class="btn-back">
+      ← Volver al Dashboard
+    </button>
+    <h1>Centro de Ayuda</h1>
+    <p>Resuelve tus dudas sobre JobLeon rápidamente.</p>
+  </header>
+
+  <div class="faq-layout">
+    
+    <section class="faq-list">
+      <div 
+        *ngFor="let faq of faqs" 
+        class="faq-card" 
+        [class.active]="faq.isOpen"
+        (click)="toggleFaq(faq)"
+      >
+        <div class="faq-question">
+          <h3>{{ faq.question }}</h3>
+          <span class="faq-toggle-icon">
+             {{ faq.isOpen ? '−' : '+' }}
+          </span>
+        </div>
+        
+        <div class="faq-answer" *ngIf="faq.isOpen">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="contact-box">
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>¿No encontraste respuesta?</h3>
+        <p>Nuestro equipo de soporte está disponible para ayudarte.</p>
+        
+        <a href="mailto:soporte@jobleon.com" class="btn-contact">
+          Enviar Correo
+        </a>
+        <div class="whatsapp-link">
+          o escríbenos al <br> <strong>+52 477 123 4567</strong>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>

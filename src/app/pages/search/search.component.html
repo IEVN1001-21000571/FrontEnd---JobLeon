@@ -1,0 +1,131 @@
+<div class="search-layout">
+  
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" routerLink="/dashboard">
+        <div class="logo-wrapper">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" class="logo-stroke"/>
+           </svg>
+          <span class="brand-name">JobLeon</span>
+        </div>
+      </div>
+      
+      <div class="nav-user">
+        <div class="hidden md:flex flex-col text-right mr-4">
+          <span class="text-sm font-bold text-gray-800">{{ currentUser?.name || 'Usuario' }}</span>
+          <span class="text-xs text-gray-500 capitalize">Cliente</span>
+        </div>
+        <a routerLink="/dashboard" class="btn-back">
+          Volver al Dashboard
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    
+    <header class="search-header">
+      <div class="header-text">
+        <h1 class="page-title">Encuentra Expertos en León 🦁</h1>
+        <p class="page-subtitle">Filtra por oficio y calificación para encontrar al ideal.</p>
+      </div>
+
+      <div class="filters-container">
+        
+        <div class="filter-group flex-grow">
+          <label class="filter-label">¿Qué necesitas?</label>
+          <div class="select-wrapper">
+            <select [(ngModel)]="selectedCategory" (change)="onSearch()" class="form-select">
+              <option value="">Todos los oficios</option>
+              <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+            </select>
+            <span class="select-arrow">▼</span>
+          </div>
+        </div>
+
+        <div class="filter-group w-full sm:w-auto">
+          <label class="filter-label">Calificación</label>
+          <div class="select-wrapper">
+            <select [(ngModel)]="selectedRating" (change)="onSearch()" class="form-select">
+              <option [value]="0">Todas</option>
+              <option [value]="4">4+ Estrellas</option>
+              <option [value]="5">5 Estrellas</option>
+            </select>
+            <span class="select-arrow">▼</span>
+          </div>
+        </div>
+
+        <div class="filter-action">
+          <button (click)="onSearch()" class="btn-search">
+            Buscar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Buscando a los mejores...</p>
+    </div>
+
+    <div *ngIf="!isLoading && professionals.length === 0" class="empty-state">
+      <div class="empty-icon">😕</div>
+      <h3>No encontramos resultados</h3>
+      <p>Intenta ajustar los filtros de búsqueda.</p>
+    </div>
+
+    <div *ngIf="!isLoading && professionals.length > 0" class="results-grid">
+      
+      <div *ngFor="let pro of professionals" class="pro-card">
+        
+        <div class="card-image-container">
+           <img [src]="pro.photo_url" class="card-img" onerror="this.src='https://ui-avatars.com/api/?name=Pro+Job&background=random&color=fff&background=1B3A5B'">
+           <div class="category-badge">
+             {{ pro.category }}
+           </div>
+        </div>
+
+        <div class="card-body">
+          <div class="pro-header">
+            <h3 class="pro-name">{{ pro.name }}</h3>
+            <span *ngIf="pro.is_verified" class="verified-badge" title="Verificado">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-blue-500">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          
+          <div class="rating-row">
+            <span class="stars">
+              <span *ngFor="let star of getStars(pro.rating)" [class.filled]="star">★</span>
+            </span>
+            <span class="rating-number">({{ pro.rating }})</span>
+          </div>
+
+          <p class="pro-desc">
+            {{ pro.description }}
+          </p>
+        </div>
+
+        <div class="card-footer">
+          <button [routerLink]="['/profile', pro.id]" class="btn-view-profile">
+            Ver Perfil Completo
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-content">
+      <p>&copy; 2024 JobLeon.</p>
+      <div class="footer-links">
+        <a href="#">Términos</a>
+        <a href="#">Privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+</div>

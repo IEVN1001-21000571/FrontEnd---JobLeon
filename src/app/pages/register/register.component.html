@@ -1,0 +1,140 @@
+<div class="register-screen">
+  
+  <div class="shape shape-top"></div>
+  <div class="shape shape-bottom"></div>
+
+  <div class="register-container">
+    
+    <div class="brand-header">
+      <div class="logo-text">
+        <span class="icon-placeholder">
+           <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#1B3A5B"/>
+           </svg>
+        </span>
+        <h1 class="title">Únete a Job<span class="highlight">Leon</span></h1>
+      </div>
+      <p class="subtitle">{{ step === 1 ? 'Crea tu cuenta gratis' : 'Verifica tu identidad' }}</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+    
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <form *ngIf="step === 1" [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      
+      <div class="input-group">
+        <input 
+          id="name" 
+          type="text" 
+          formControlName="name" 
+          placeholder="Nombre Completo"
+          class="form-control"
+          [class.input-error]="hasError('name')">
+        <div *ngIf="hasError('name')" class="error-text">
+          El nombre es requerido (mínimo 3 letras).
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input 
+          id="email" 
+          type="email" 
+          formControlName="email" 
+          placeholder="Correo Electrónico"
+          class="form-control"
+          [class.input-error]="hasError('email')">
+        <div *ngIf="hasError('email')" class="error-text">
+          Ingresa un correo válido.
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input 
+          id="password" 
+          type="password" 
+          formControlName="password" 
+          placeholder="Contraseña"
+          class="form-control"
+          [class.input-error]="hasError('password')">
+        <div *ngIf="hasError('password')" class="error-text">
+          Mínimo 6 caracteres.
+        </div>
+      </div>
+
+      <div class="role-selection">
+        <label class="role-title">Quiero registrarme como:</label>
+        <div class="radio-group">
+          <label class="radio-option" [class.selected]="registerForm.get('role')?.value === 'client'">
+            <input type="radio" value="client" formControlName="role">
+            <span class="radio-label">Cliente</span>
+          </label>
+          <label class="radio-option" [class.selected]="registerForm.get('role')?.value === 'professional'">
+            <input type="radio" value="professional" formControlName="role">
+            <span class="radio-label">Profesional</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="isLoading" class="btn btn-primary">
+          <span *ngIf="isLoading">Procesando...</span>
+          <span *ngIf="!isLoading">REGISTRARSE</span>
+        </button>
+      </div>
+      
+      <div class="footer-text">
+        <p>
+          ¿Ya tienes cuenta? 
+          <a routerLink="/login" class="login-link">Inicia sesión aquí</a>
+        </p>
+      </div>
+    </form>
+
+
+    <div *ngIf="step === 2" class="register-form verification-step">
+      
+      <div style="text-align: center; margin-bottom: 20px;">
+        <p style="color: #666; font-size: 0.9rem;">
+          Hemos enviado un código de 6 dígitos a:
+          <br>
+          <strong style="color: #1B3A5B;">{{ registeredEmail }}</strong>
+        </p>
+      </div>
+
+      <div class="input-group">
+        <input 
+          type="text" 
+          [formControl]="codeControl" 
+          placeholder="000000"
+          maxlength="6"
+          class="form-control text-center"
+          style="text-align: center; letter-spacing: 8px; font-size: 1.5rem; font-weight: bold;"
+          [class.input-error]="codeControl.invalid && codeControl.touched">
+        
+        <div *ngIf="codeControl.invalid && codeControl.touched" class="error-text" style="text-align: center;">
+          El código debe tener 6 dígitos.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button (click)="onVerifyCode()" [disabled]="isLoading || codeControl.invalid" class="btn btn-primary">
+          <span *ngIf="isLoading">Verificando...</span>
+          <span *ngIf="!isLoading">CONFIRMAR CÓDIGO</span>
+        </button>
+      </div>
+
+      <div class="footer-text">
+        <p style="font-size: 0.8rem; color: #888;">
+          ¿No recibiste el correo? Revisa tu carpeta de SPAM.
+        </p>
+      </div>
+      
+    </div>
+
+  </div>
+</div>

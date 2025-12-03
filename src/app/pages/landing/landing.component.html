@@ -1,0 +1,128 @@
+<div class="main-wrapper">
+
+  <nav>
+    <div class="container nav-content">
+      <div class="logo" routerLink="/">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#1B3A5B"/>
+           </svg>
+           <h3 class="title">Job<span class="highlight">Leon</span></h3>
+      </div>
+
+      <div class="nav-links">
+        <a href="#" class="btn-ghost">Inicio</a>
+        <a href="#portfolio" class="btn-ghost">Servicios</a>
+        <a href="#about" class="btn-ghost">Nosotros</a>
+        <a href="#help" class="btn-ghost">Contacto</a>
+      </div>
+
+      <div style="display: flex; gap: 1rem;">
+        <a routerLink="/login" class="btn btn-primary">
+          Iniciar Sesión
+        </a>
+        <a routerLink="/register" class="btn btn-accent">
+          Registrarse
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div *ngFor="let slide of slides; let i = index" 
+         style="position: absolute; inset: 0; transition: opacity 1s;"
+         [style.opacity]="currentSlide === i ? '1' : '0'">
+      
+      <img [src]="slide.image" class="slide-img">
+      
+      <div class="hero-content">
+        <h1 class="hero-title">{{ slide.title }}</h1>
+        <p class="hero-subtitle">{{ slide.subtitle }}</p>
+        <a [routerLink]="slide.ctaLink" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.2rem;">
+          {{ slide.ctaText }}
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Servicios Destacados</h2>
+      <p class="section-desc">Profesionales verificados listos para ayudarte en tu hogar</p>
+
+      <div class="services-grid">
+        <div *ngFor="let cat of categories" class="card" [routerLink]="['/search']" [queryParams]="{category: cat.id}">
+          
+          <div class="card-image-wrapper">
+             <img [src]="cat.image" [alt]="cat.name">
+          </div>
+
+          <div class="card-content">
+            <h3 class="card-title">{{ cat.name }}</h3>
+            <p class="card-text">
+              Encuentra expertos en {{ cat.name }} con reseñas reales y garantía de servicio.
+            </p>
+          </div>
+
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 3rem;">
+        <a routerLink="/search" class="btn-ghost" style="color: var(--brand-blue); text-decoration: underline;">
+          Ver todas las categorías
+        </a>
+      </div>
+    </div>
+</section>
+
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="about-container">
+        <div class="about-image">
+          <img src="/Imagen1.png" alt="Trabajador">
+        </div>
+        
+        <div class="about-content">
+          <span class="tag">Sobre Nosotros</span>
+          <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">
+            Tu tranquilidad es nuestra prioridad
+          </h2>
+          <p style="color: var(--text-main); line-height: 1.6; font-size: 1.1rem;">
+            JobLeon nació para conectar hogares con profesionales de confianza. Eliminamos la incertidumbre de contratar servicios, verificando la identidad y experiencia de cada experto en nuestra plataforma.
+          </p>
+          
+          <div class="stats">
+            <div class="stat-box">
+              <span class="stat-num">+500</span>
+              <span style="font-size: 0.  ; color: var(--text-light);">Profesionales</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">100%</span>
+              <span style="font-size: 0.  ; color: var(--text-light);">Seguros</span>
+            </div>
+          </div>
+          
+          <a routerLink="/register" class="btn btn-primary">Conoce más</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="logo" style="color: white;">
+          JobLeon
+        </div>
+        <div>
+          <a href="#" class="footer-link">Términos</a>
+          <a href="#" class="footer-link">Privacidad</a>
+          <a href="#" class="footer-link">Soporte</a>
+        </div>
+      </div>
+      <p style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0. ;">
+        © 2025 JobLeon. Hecho en León, Gto.
+      </p>
+    </div>
+  </footer>
+
+</div>

@@ -1,0 +1,200 @@
+<div class="public-profile-layout">
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" routerLink="/dashboard">
+        <div class="logo-wrapper">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" class="logo-stroke"/>
+           </svg>
+          <span class="brand-name">JobLeon</span>
+        </div>
+      </div>
+      
+      <div class="nav-user">
+        <div *ngIf="currentUser" class="user-info hidden md:flex flex-col text-right mr-4">
+          <span class="text-sm font-bold text-gray-800">{{ currentUser.name }}</span>
+        </div>
+        <div *ngIf="!currentUser" class="mr-4">
+            <a routerLink="/login" class="nav-link">Iniciar Sesión</a>
+        </div>
+        <a routerLink="/search" class="btn-back-nav">
+          Volver a buscar
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="shape shape-top"></div>
+  <div class="shape shape-bottom"></div>
+
+  <main class="main-content">
+
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="spinner"></div>
+      <p>Cargando perfil...</p>
+    </div>
+
+    <div *ngIf="!isLoading && profile" class="profile-content">
+      
+      <div class="breadcrumb">
+        <a routerLink="/search" class="back-link">
+          &larr; Resultados de búsqueda
+        </a>
+      </div>
+
+      <div class="profile-hero-card">
+        <div class="hero-body md:flex">
+          
+          <div class="hero-image-wrapper">
+            <img class="hero-img" 
+                 [src]="profile.photo_url" 
+                 onerror="this.src='https://ui-avatars.com/api/?name=Pro&background=random&size=200'"
+                 alt="Foto de perfil">
+          </div>
+          
+          <div class="hero-info">
+            <div class="badges-row">
+              <span class="category-badge">{{ profile.category }}</span>
+              <span *ngIf="profile.is_verified" class="verified-badge">
+                <span class="check-icon">✓</span> Verificado
+              </span>
+            </div>
+
+            <h1 class="pro-name">
+              {{ profile.name }}
+            </h1>
+            
+            <p class="pro-description">{{ profile.description }}</p>
+            
+            <div class="contact-row">
+              <div class="phone-pill">
+                <span class="phone-icon">📞</span>
+                <span class="phone-number">{{ profile.phone }}</span>
+              </div>
+              <button class="btn-action">Contactar por WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="profile.portfolio && profile.portfolio.length > 0" class="portfolio-section">
+        <h3 class="section-title">Mis Trabajos Realizados</h3>
+        
+        <div class="gallery-grid">
+          <div *ngFor="let img of profile.portfolio" 
+               class="gallery-item"
+               (click)="openLightbox(img.image_url)">
+            
+            <img 
+              [src]="img.image_url.startsWith('http') ? img.image_url : 'http://localhost:5000/uploads/' + img.image_url" 
+              alt="Trabajo de {{ profile.name }}"
+              class="gallery-img"
+            >
+            
+            <div class="overlay">
+              <span class="zoom-icon">🔍 Ver completo</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="reviews-section grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="md:col-span-1">
+          <div class="review-form-card sticky-card">
+            <h3 class="card-title">Deja tu opinión</h3>
+            <p class="card-subtitle">¿Contrataste a {{ profile.name }}? Cuéntanos tu experiencia.</p>
+            
+            <div *ngIf="!currentUser" class="login-prompt">
+              Debes <a routerLink="/login" class="link-highlight">iniciar sesión</a> para comentar.
+            </div>
+
+            <div *ngIf="currentUser && currentUser.role !== 'client'" class="info-prompt">
+              Solo los clientes pueden dejar reseñas.
+            </div>
+
+            <form *ngIf="showReviewForm" [formGroup]="reviewForm" (ngSubmit)="submitReview()" class="form-stack">
+              
+              <div class="input-group">
+                <label class="label">Calificación</label>
+                <div class="select-wrapper">
+                  <select formControlName="rating" class="form-input form-select">
+                    <option [value]="5">⭐⭐⭐⭐⭐ Excelente</option>
+                    <option [value]="4">⭐⭐⭐⭐ Muy Bueno</option>
+                    <option [value]="3">⭐⭐⭐ Regular</option>
+                    <option [value]="2">⭐⭐ Malo</option>
+                    <option [value]="1">⭐ Pésimo</option>
+                  </select>
+                  <span class="arrow">▼</span>
+                </div>
+              </div>
+              
+              <div class="input-group">
+                <label class="label">Comentario</label>
+                <textarea formControlName="comment" rows="4" 
+                  class="form-input form-textarea" 
+                  placeholder="¿Fue puntual? ¿Hizo un buen trabajo?"></textarea>
+                <p *ngIf="reviewForm.get('comment')?.invalid && reviewForm.get('comment')?.touched" class="error-msg">Mínimo 10 caracteres.</p>
+              </div>
+
+              <button type="submit" [disabled]="isSubmitting || reviewForm.invalid" class="btn btn-primary w-full">
+                {{ isSubmitting ? 'Enviando...' : 'PUBLICAR RESEÑA' }}
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 space-y-5">
+          <div class="reviews-header">
+            <h3 class="section-title">Historial de Reseñas</h3>
+            <span class="review-count">{{ reviews.length }} opiniones</span>
+          </div>
+          
+          <div *ngIf="reviews.length === 0" class="empty-reviews">
+            <span class="empty-icon">💬</span>
+            <p>Aún no hay reseñas. ¡Sé el primero en comentar!</p>
+          </div>
+
+          <div *ngFor="let review of reviews" class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <div class="reviewer-avatar">
+                    {{ review.client_name.charAt(0) }}
+                </div>
+                <div>
+                    <span class="reviewer-name">{{ review.client_name }}</span>
+                    <div class="review-date">{{ review.date }}</div>
+                </div>
+              </div>
+              
+              <div class="review-stars">
+                <span *ngFor="let star of getStars(review.rating)" [class.filled]="star">★</span>
+              </div>
+            </div>
+            
+            <div class="review-body">
+                <p>"{{ review.comment }}"</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-content">
+      <p>&copy; 2024 JobLeon.</p>
+    </div>
+  </footer>
+
+  <div *ngIf="lightboxImage" class="lightbox-overlay" (click)="closeLightbox()">
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeLightbox()">✕</button>
+      <img [src]="lightboxImage" alt="Vista completa">
+    </div>
+  </div>
+
+</div>

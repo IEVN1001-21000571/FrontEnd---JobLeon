@@ -1,0 +1,190 @@
+<div class="dashboard-layout" [class.theme-pro]="currentUser?.role === 'professional'">
+  
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="logo-wrapper">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" class="logo-stroke"/>
+           </svg>
+          <span class="brand-name">JobLeon</span>
+        </div>
+      </div>
+      
+      <div class="nav-user">
+        <div class="user-info">
+          <span class="user-name">{{ currentUser?.name || 'Usuario' }}</span>
+          <span class="user-role badge">
+            {{ currentUser?.role === 'professional' ? 'Profesional' : 'Cliente' }}
+          </span>
+        </div>
+        <button (click)="logout()" class="btn-logout">
+          <span class="icon-logout">➜</span> Salir
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    
+    <header class="welcome-header">
+      <div class="header-content">
+        <h1 class="welcome-title">
+          ¡Hola, <span class="highlight-name">{{ currentUser?.name?.split(' ')[0] }}</span>! 👋
+        </h1>
+        <p class="welcome-subtitle">
+          {{ currentUser?.role === 'professional' 
+             ? 'Aquí tienes el resumen de tu actividad en JobLeon.' 
+             : '¿Qué problema necesitas resolver hoy en León?' }}
+        </p>
+      </div>
+    </header>
+
+    <section *ngIf="currentUser?.role !== 'professional'" class="hero-banner">
+      <div class="hero-content">
+        <h2>Expertos en confianza</h2>
+        <p>Desde reparaciones rápidas hasta renovaciones completas. Encuentra al profesional ideal en minutos.</p>
+        <button routerLink="/search" class="btn-hero">Buscar Profesional ➜</button>
+      </div>
+      <div class="hero-decoration">
+        🏠🛠️✨
+      </div>
+    </section>
+
+    <section *ngIf="currentUser?.role === 'professional'" class="stats-section">
+      <div class="stat-card">
+        <div class="stat-icon yellow">⭐</div>
+        <div class="stat-info">
+          <span class="stat-value">4.8</span>
+          <span class="stat-label">Calificación</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue">👁️</div>
+        <div class="stat-info">
+          <span class="stat-value">12</span>
+          <span class="stat-label">Vistas perfil</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div class="stat-info">
+          <span class="stat-value">Activo</span>
+          <span class="stat-label">Estado</span>
+        </div>
+      </div>
+    </section>
+
+    <div *ngIf="currentUser?.role === 'professional'" class="alert-box">
+      <div class="alert-content">
+        <span class="alert-icon">📢</span>
+        <div>
+          <strong>Completa tu perfil</strong>
+          <p>Sube una foto real para aumentar la confianza de los clientes.</p>
+        </div>
+      </div>
+      <button routerLink="/profile/edit" class="btn-sm">Editar</button>
+    </div>
+
+    <section *ngIf="currentUser?.role !== 'professional'" class="tips-section">
+      <h3 class="section-title">Consejos para contratar</h3>
+      <div class="tips-carousel">
+        <div class="tip-card" routerLink="/tips/security" style="cursor: pointer;">
+          <div class="tip-icon-wrapper purple-light">🛡️</div>
+          <div class="tip-content">
+            <h4>Seguridad Primero</h4>
+            <p>Verifica siempre las reseñas de otros usuarios antes de contratar.</p>
+          </div>
+        </div>
+
+        <div class="tip-card" routerLink="/tips/quotes" style="cursor: pointer;">
+          <div class="tip-icon-wrapper orange-light">💰</div>
+          <div class="tip-content">
+            <h4>Cotiza Claro</h4>
+            <p>Pide un desglose de materiales y mano de obra por adelantado.</p>
+          </div>
+        </div>
+
+        <div class="tip-card" routerLink="/tips/agreements" style="cursor: pointer;">
+          <div class="tip-icon-wrapper blue-light">🤝</div>
+          <div class="tip-content">
+            <h4>Acuerdos</h4>
+            <p>Define claramente la fecha de entrega y formas de pago.</p>
+          </div>
+        </div>
+
+        <div class="tip-card promo" routerLink="/register" style="cursor: pointer;">
+          <div class="tip-content">
+            <h4>¡Únete!</h4>
+            <p>¿Eres profesional? Crea tu cuenta de experto hoy mismo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="section-title">Acciones Rápidas</h3>
+    <div class="dashboard-grid">
+
+      <div class="card" routerLink="/search">
+        <div class="card-body">
+          <div class="card-icon-wrapper blue-bg">
+            <span class="emoji-icon">🔍</span>
+          </div>
+          <div class="card-text">
+            <h3>Buscador</h3>
+            <p>Encuentra profesionales</p>
+          </div>
+        </div>
+        <div class="card-footer-link">Ir al buscador &rarr;</div>
+      </div>
+
+      <div *ngIf="currentUser?.role === 'professional'" class="card" routerLink="/profile/edit">
+        <div class="card-body">
+          <div class="card-icon-wrapper orange-bg">
+            <span class="emoji-icon">🛠️</span>
+          </div>
+          <div class="card-text">
+            <h3>Mi Negocio</h3>
+            <p>Editar perfil y servicios</p>
+          </div>
+        </div>
+        <div class="card-footer-link">Gestionar &rarr;</div>
+      </div>
+
+       <div class="card" routerLink="/support" style="cursor: pointer;">
+        <div class="card-body">
+          <div class="card-icon-wrapper gray-bg">
+            <span class="emoji-icon">💬</span>
+          </div>
+          <div class="card-text">
+            <h3>Soporte</h3>
+            <p>Ayuda técnica y FAQs</p>
+          </div>
+        </div>
+        <div class="card-footer-link">Contactar &rarr;</div>
+      </div>
+      </div>
+
+    <section *ngIf="currentUser?.role !== 'professional'" class="categories-section">
+      <h3 class="section-title">Servicios Populares</h3>
+      <div class="categories-grid">
+        <div class="cat-chip" routerLink="/search" [queryParams]="{category: 1}">🧱 Albañilería</div>
+        <div class="cat-chip" routerLink="/search" [queryParams]="{category: 2}">🚰 Plomería</div>
+        <div class="cat-chip" routerLink="/search" [queryParams]="{category: 3}">⚡ Electricidad</div>
+        <div class="cat-chip" routerLink="/search" [queryParams]="{category: 4}">🔨 Carpintería</div>
+        <div class="cat-chip" routerLink="/search" [queryParams]="{category: 5}">🧹 Limpieza</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-content">
+      <p>&copy; 2024 JobLeon</p>
+      <div class="footer-links">
+        <a href="#">Términos</a>
+        <a href="#">Privacidad</a>
+      </div>
+    </div>
+  </footer>
+</div>

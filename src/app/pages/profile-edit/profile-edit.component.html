@@ -1,0 +1,170 @@
+<div class="profile-layout">
+  
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand" routerLink="/dashboard">
+          <div class="logo-wrapper">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" class="logo-stroke"/>
+             </svg>
+            <span class="brand-name">JobLeon</span>
+          </div>
+        </div>
+        
+        <div class="nav-user">
+          <div class="user-info hidden md:flex flex-col text-right mr-4">
+            <span class="text-sm font-bold text-gray-800">{{ currentUser?.name || 'Profesional' }}</span>
+            <span class="text-xs text-blue-600 font-bold uppercase">Modo Editor</span>
+          </div>
+          <a routerLink="/dashboard" class="btn-back-nav">
+            Volver
+          </a>
+        </div>
+      </div>
+    </nav>
+  
+    <div class="shape shape-top"></div>
+    <div class="shape shape-bottom"></div>
+  
+    <main class="main-content">
+      
+      <div class="breadcrumb">
+        <a routerLink="/dashboard" class="back-link">
+          &larr; Volver al Dashboard
+        </a>
+      </div>
+  
+      <div class="profile-card">
+        
+        <div class="card-header">
+          <div class="header-icon">🛠️</div>
+          <div class="header-text">
+            <h2 class="title">Editar Mi Perfil</h2>
+            <p class="subtitle">Completa tu información para atraer más clientes.</p>
+          </div>
+        </div>
+  
+        <div class="card-body">
+          
+          <div *ngIf="successMessage" class="alert-success">
+            <div class="flex items-center">
+              <span class="icon-check">✅</span>
+              <span class="msg-text">{{ successMessage }}</span>
+            </div>
+          </div>
+  
+          <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="form-grid">
+            
+            <div class="row-duo">
+              
+              <div class="input-group">
+                <label class="label">Tu Oficio Principal</label>
+                <div class="select-wrapper">
+                  <select formControlName="category_id" class="form-input form-select">
+                    <option value="" disabled>Selecciona una opción</option>
+                    <option *ngFor="let cat of categories" [value]="cat.id">
+                      {{ cat.name }}
+                    </option>
+                  </select>
+                  <span class="arrow">▼</span>
+                </div>
+                <p *ngIf="hasError('category_id')" class="error-msg">Selecciona un oficio.</p>
+              </div>
+  
+              <div class="input-group">
+                <label class="label">Teléfono de Contacto</label>
+                <input type="tel" formControlName="phone" placeholder="Ej: 477 123 4567" class="form-input">
+                <p *ngIf="hasError('phone')" class="error-msg">El teléfono es obligatorio.</p>
+              </div>
+            </div>
+  
+            <div class="input-group">
+              <label class="label">Descripción de tus servicios</label>
+              <textarea formControlName="description" rows="5" 
+                class="form-input form-textarea"
+                placeholder="Describe tu experiencia, tipos de trabajos que realizas, horarios, etc."></textarea>
+              <p class="helper-text">Sé detallado, esto es lo primero que verán los clientes.</p>
+            </div>
+  
+            <div class="input-group">
+              <label class="label" for="photoUpload">Foto de Perfil</label>
+              
+              <input 
+                type="file" 
+                id="photoUpload" 
+                (change)="onFileSelected($event)" 
+                accept="image/*" 
+                class="form-input file-input"
+              >
+              <p class="helper-text">Formatos: JPG, PNG. Máx 2MB.</p>
+  
+              <div *ngIf="currentPhotoUrl" class="image-preview-container" style="margin-top: 10px;">
+                <p class="label" style="font-size: 0.8rem; margin-bottom: 5px;">Foto Actual:</p>
+                <img 
+                  [src]="currentPhotoUrl.startsWith('http') ? currentPhotoUrl : 'http://localhost:5000/uploads/' + currentPhotoUrl" 
+                  alt="Tu foto actual" 
+                  style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px; border: 2px solid #e2e8f0;"
+                >
+              </div>
+            </div>
+
+            <div class="input-group" style="margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1.5rem;">
+                <label class="label">📸 Portafolio de Trabajos</label>
+                <p class="helper-text" style="margin-bottom: 0.5rem;">Sube fotos de tus trabajos anteriores. (Puedes seleccionar varias a la vez).</p>
+                
+                <input 
+                  type="file" 
+                  multiple 
+                  (change)="onPortfolioSelected($event)" 
+                  accept="image/*" 
+                  class="form-input file-input"
+                >
+
+                <div class="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; margin-top: 15px;">
+                    
+                    <div *ngFor="let img of portfolioImages" class="portfolio-item" style="position: relative;">
+                        <img 
+                            [src]="img.image_url.startsWith('http') ? img.image_url : 'http://localhost:5000/uploads/' + img.image_url" 
+                            style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1;"
+                        >
+                        <button type="button" (click)="deletePortfolioImage(img.id)" 
+                            style="position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 14px; line-height: 1;">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div *ngFor="let preview of newPortfolioPreviews; let i = index" class="portfolio-item new" style="position: relative;">
+                        <img [src]="preview" 
+                             style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; border: 2px dashed #3b82f6; opacity: 0.8;"
+                        >
+                        <span style="position: absolute; bottom: 2px; left: 2px; font-size: 10px; background: rgba(59, 130, 246, 0.9); color: white; padding: 2px 4px; border-radius: 4px;">NUEVO</span>
+                        
+                        <button type="button" (click)="removeNewPortfolioImage(i)" 
+                            style="position: absolute; top: -8px; right: -8px; background: #64748b; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 14px; line-height: 1;">
+                            ✕
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            <div class="form-actions" style="margin-top: 2rem;">
+              <button type="button" routerLink="/dashboard" class="btn btn-secondary">
+                Cancelar
+              </button>
+              <button type="submit" [disabled]="isLoading" class="btn btn-primary">
+                {{ isLoading ? 'Guardando...' : 'GUARDAR CAMBIOS' }}
+              </button>
+            </div>
+  
+          </form>
+        </div>
+      </div>
+    </main>
+  
+    <footer class="main-footer">
+      <div class="footer-content">
+        <p>&copy; 2024 JobLeon.</p>
+      </div>
+    </footer>
+  
+  </div>

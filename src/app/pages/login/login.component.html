@@ -1,0 +1,67 @@
+<div class="login-screen">
+  
+  <div class="shape shape-top"></div>
+  <div class="shape shape-bottom"></div>
+
+  <div class="login-container">
+    
+    <div class="brand-header">
+      <div class="logo-text">
+        <span class="icon-placeholder">
+           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#1B3A5B"/>
+           </svg>
+        </span>
+        <h1 class="title">Job<span class="highlight">Leon</span></h1>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-alert">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      
+      <div class="input-group">
+        <input 
+          id="email" 
+          type="email" 
+          formControlName="email" 
+          placeholder="Correo Electrónico"
+          class="form-control"
+          [class.input-error]="hasError('email')">
+      </div>
+
+      <div class="input-group">
+        <input 
+          id="password" 
+          type="password" 
+          formControlName="password" 
+          placeholder="Contraseña"
+          class="form-control"
+          [class.input-error]="hasError('password')">
+      </div>
+
+      <div style="text-align: right; margin-top: 5px; margin-bottom: 15px;">
+        <a routerLink="/forgot-password" style="color: #3A86FF; text-decoration: none; font-size: 0.9rem; font-weight: 500; cursor: pointer;">
+          ¿Olvidaste tu contraseña?
+        </a>
+      </div>
+
+      <div class="actions">
+
+        <button type="submit" [disabled]="isLoading" class="btn btn-primary">
+          <span *ngIf="isLoading">Cargando...</span>
+          <span *ngIf="!isLoading">INICIAR SESION</span>
+        </button>
+      </div>
+
+      <div class="footer-text">
+        <p>
+          No estas registrado registrate 
+          <a routerLink="/register" class="register-link">aquí</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>
